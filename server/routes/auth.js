@@ -41,7 +41,7 @@ router.post('/signup', async (req, res) => {
             userId: user.id,
         });
 
-        const token = generateToken(user.id);
+        const token = generateToken(user.id, user.role);
 
         res.status(201).json({
             message: 'User created successfully',
@@ -51,6 +51,8 @@ router.post('/signup', async (req, res) => {
                 email: user.email,
                 firstName: user.firstName,
                 lastName: user.lastName,
+                role: user.role,
+                onboardingCompleted: user.onboardingCompleted,
             },
         });
     } catch (error) {
@@ -83,7 +85,7 @@ router.post('/login', async (req, res) => {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
 
-        const token = generateToken(user.id);
+        const token = generateToken(user.id, user.role);
 
         res.json({
             message: 'Login successful',
@@ -93,6 +95,8 @@ router.post('/login', async (req, res) => {
                 email: user.email,
                 firstName: user.firstName,
                 lastName: user.lastName,
+                role: user.role,
+                onboardingCompleted: user.onboardingCompleted,
             },
         });
     } catch (error) {
@@ -135,6 +139,32 @@ router.get('/profile', authenticateToken, async (req, res) => {
  */
 router.post('/logout', authenticateToken, (req, res) => {
     res.json({ message: 'Logged out successfully' });
+});
+
+/**
+ * POST /api/auth/complete-onboarding
+ * Mark user's onboarding as completed
+ */
+router.post('/complete-onboarding', authenticateToken, async (req, res) => {
+    try {
+        const user = await User.findByPk(req.userId);
+
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        user.onboardingCompleted = true;
+        await user.save();
+
+        res.json({
+            success: true,
+            message: 'Onboarding completed successfully',
+            onboardingCompleted: true
+        });
+    } catch (error) {
+        console.error('Complete onboarding error:', error);
+        res.status(500).json({ error: 'Failed to complete onboarding' });
+    }
 });
 
 export default router;

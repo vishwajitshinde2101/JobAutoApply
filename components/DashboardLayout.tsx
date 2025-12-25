@@ -27,12 +27,20 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children, activeTab, 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
         <div className="md:hidden fixed top-16 left-0 w-full bg-dark-800 z-40 border-b border-white/10 p-4 space-y-2">
-          <button onClick={() => { setActiveTab('overview'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'overview' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>Dashboard</button>
+          <button onClick={() => { setActiveTab('overview'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'overview' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>Job Engine</button>
           {/* Analytics hidden */}
           {false && <button onClick={() => { setActiveTab('analytics'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'analytics' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>Analytics</button>}
           <button onClick={() => { setActiveTab('config'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'config' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>Job Profile</button>
+          <button onClick={() => { setActiveTab('auto-profile-update'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'auto-profile-update' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>Auto Profile Update</button>
           <button onClick={() => { setActiveTab('history'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'history' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>History</button>
-          <button onClick={() => { setActiveTab('billing'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'billing' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>My Plan</button>
+
+          {/* Profile Menu Items */}
+          <div className="border-t border-white/10 pt-2 mt-2">
+            <button onClick={() => { setActiveTab('billing'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'billing' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>My Plan</button>
+            <button onClick={() => { setActiveTab('suggest-earn'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'suggest-earn' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>Suggest & Earn</button>
+            <button onClick={() => { setActiveTab('settings'); setMobileMenuOpen(false) }} className={`block w-full text-left px-4 py-2 text-white rounded ${activeTab === 'settings' ? 'bg-neon-blue/10 border border-neon-blue/20' : 'hover:bg-white/5'}`}>App Settings</button>
+            <button onClick={() => { setActiveTab('logout'); setMobileMenuOpen(false) }} className="block w-full text-left px-4 py-2 text-red-400 rounded hover:bg-red-500/10">Logout</button>
+          </div>
         </div>
       )}
 

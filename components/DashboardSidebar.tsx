@@ -8,7 +8,12 @@ import {
   LogOut,
   Cpu,
   BarChart3,
-  User
+  User,
+  RefreshCw,
+  Lightbulb,
+  UserCog,
+  ChevronDown,
+  ChevronUp
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useNavigate } from 'react-router-dom';
@@ -23,6 +28,7 @@ const DashboardSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) =
   const navigate = useNavigate();
   const [userName, setUserName] = useState<string>('');
   const [userEmail, setUserEmail] = useState<string>('');
+  const [profileExpanded, setProfileExpanded] = useState<boolean>(false);
 
   // Fetch user info from localStorage
   useEffect(() => {
@@ -48,11 +54,18 @@ const DashboardSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) =
   const showAnalyticsTab = false;
 
   const menuItems = [
-    { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'overview', label: 'Job Engine', icon: LayoutDashboard },
     ...(showAnalyticsTab ? [{ id: 'analytics', label: 'Analytics', icon: BarChart3 }] : []),
     { id: 'config', label: 'Job Profile', icon: Settings },
+    { id: 'auto-profile-update', label: 'Auto Profile Update', icon: RefreshCw },
     { id: 'history', label: 'Application History', icon: FileText },
+  ];
+
+  const profileMenuItems = [
     { id: 'billing', label: 'My Plan', icon: CreditCard },
+    { id: 'suggest-earn', label: 'Suggest & Earn', icon: Lightbulb },
+    { id: 'settings', label: 'App Settings', icon: UserCog },
+    { id: 'logout', label: 'Logout', icon: LogOut },
   ];
 
   return (
@@ -84,25 +97,54 @@ const DashboardSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab }) =
       </div>
 
       <div className="p-4 border-t border-white/10 space-y-3">
-        {/* User Profile Section */}
-        <div className="flex items-center gap-3 px-3 py-2">
+        {/* Profile Dropdown Menu - Appears Above Profile Button */}
+        {profileExpanded && (
+          <div className="space-y-1 pl-2 pb-2 border-b border-white/10">
+            {profileMenuItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => {
+                  if (item.id === 'logout') {
+                    handleLogout();
+                  } else {
+                    setActiveTab(item.id);
+                  }
+                  setProfileExpanded(false);
+                }}
+                className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg transition-all duration-200 ${
+                  activeTab === item.id
+                    ? 'bg-neon-blue/10 text-neon-blue border border-neon-blue/20'
+                    : item.id === 'logout'
+                    ? 'text-gray-400 hover:bg-red-500/10 hover:text-red-400'
+                    : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                }`}
+              >
+                <item.icon className={`w-4 h-4 ${activeTab === item.id ? 'text-neon-blue' : item.id === 'logout' ? 'text-gray-500 hover:text-red-400' : 'text-gray-500'}`} />
+                <span className="font-medium text-xs">{item.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* User Profile Section - Clickable */}
+        <button
+          onClick={() => setProfileExpanded(!profileExpanded)}
+          className="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-white/5 transition-all group"
+        >
           <div className="w-10 h-10 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple flex items-center justify-center flex-shrink-0">
             <User className="w-5 h-5 text-white" />
           </div>
-          <div className="flex-1 min-w-0">
+          <div className="flex-1 min-w-0 text-left">
             <div className="text-white font-medium text-sm truncate">{userName}</div>
             {userEmail && (
               <div className="text-gray-500 text-xs truncate">{userEmail}</div>
             )}
           </div>
-        </div>
-
-        <button
-          onClick={handleLogout}
-          className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:bg-red-500/10 hover:text-red-400 transition-all"
-        >
-          <LogOut className="w-5 h-5" />
-          <span className="font-medium text-sm">Logout</span>
+          {profileExpanded ? (
+            <ChevronUp className="w-4 h-4 text-gray-400 group-hover:text-white flex-shrink-0" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-gray-400 group-hover:text-white flex-shrink-0" />
+          )}
         </button>
       </div>
     </div>
